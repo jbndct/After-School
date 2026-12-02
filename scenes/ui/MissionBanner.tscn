@@ -7,14 +7,18 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_lxlvq")
 
 [node name="Top" type="CenterContainer" parent="." unique_id=1282661876]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 10
 anchor_right = 1.0
 offset_top = 85.0
 offset_bottom = 105.0
+grow_horizontal = 2
 mouse_filter = 2
 
 [node name="Panel" type="PanelContainer" parent="Top" unique_id=1958654734]

@@ -126,8 +126,6 @@ offset_left = 3.0
 offset_top = 2.0
 offset_right = 3.0
 offset_bottom = 2.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [connection signal="body_entered" from="InteractableItem" to="." method="_on_interactable_item_body_entered"]
 [connection signal="body_exited" from="InteractableItem" to="." method="_on_interactable_item_body_exited"]
