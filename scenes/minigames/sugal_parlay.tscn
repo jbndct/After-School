@@ -1,167 +1,292 @@
 [gd_scene format=3 uid="uid://da2tajqxweo2e"]
 
-[ext_resource type="Script" uid="uid://bgd426gjm6hcv" path="res://scripts/sugal_parlay.gd" id="1_f61xa"]
+[ext_resource type="Script" uid="uid://bgd426gjm6hcv" path="res://scripts/sugal_parlay.gd" id="1_parl"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kaa0n"]
-content_margin_left = 20.0
-content_margin_top = 20.0
-content_margin_right = 20.0
-content_margin_bottom = 20.0
-bg_color = Color(0, 0, 0, 0)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+[sub_resource type="Gradient" id="Gradient_bg"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.2941, 0.1569, 0.3922, 1, 0.0314, 0.0314, 0.3529, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_kaa0n"]
-font_size = 32
-font_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bg"]
+gradient = SubResource("Gradient_bg")
+width = 8
+height = 512
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jsgvo"]
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+[sub_resource type="StyleBoxFlat" id="sb_drop"]
+bg_color = Color(0.1647, 0.1255, 0.2078, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_jsgvo"]
-font_size = 24
+[sub_resource type="StyleBoxFlat" id="sb_drop_hover"]
+bg_color = Color(0.2431, 0.1961, 0.3059, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nqd7d"]
-bg_color = Color(0, 1, 0, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+[sub_resource type="StyleBoxEmpty" id="sb_empty"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_nqd7d"]
-font_size = 32
+[sub_resource type="StyleBoxFlat" id="sb_orange"]
+bg_color = Color(0.949, 0.4157, 0.1059, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
 
-[node name="SugalParlay" type="Control" unique_id=170001609]
+[sub_resource type="StyleBoxFlat" id="sb_orange_hover"]
+bg_color = Color(1, 0.5, 0.2, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
+[sub_resource type="StyleBoxFlat" id="sb_orange_pressed"]
+bg_color = Color(0.8, 0.31, 0.06, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
+[sub_resource type="StyleBoxFlat" id="sb_orange_disabled"]
+bg_color = Color(0.949, 0.4157, 0.1059, 0.4)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
+[sub_resource type="StyleBoxFlat" id="sb_boost"]
+bg_color = Color(1, 0.6157, 0, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 28.0
+content_margin_top = 12.0
+content_margin_right = 28.0
+content_margin_bottom = 12.0
+
+[node name="SugalParlay" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_f61xa")
+script = ExtResource("1_parl")
 
-[node name="Background" type="ColorRect" parent="." unique_id=987127387]
+[node name="LeftPanel" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.485
+anchor_bottom = 1.0
+grow_vertical = 2
+clip_contents = true
+texture = SubResource("GradientTexture2D_bg")
+expand_mode = 1
+
+[node name="DraftPhase" type="Control" parent="LeftPanel"]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.06666667, 0.011764706, 0.011764706, 1)
+mouse_filter = 2
 
-[node name="MainContainer" type="PanelContainer" parent="." unique_id=86202106]
+[node name="MatchupsGrid" type="GridContainer" parent="LeftPanel/DraftPhase"]
+unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 10
 anchor_right = 1.0
-anchor_bottom = 1.0
+offset_left = 56.0
+offset_top = 205.0
+offset_right = -56.0
+offset_bottom = 805.0
 grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_kaa0n")
+theme_override_constants/h_separation = 28
+theme_override_constants/v_separation = 60
+columns = 2
 
-[node name="VBox" type="VBoxContainer" parent="MainContainer" unique_id=331164532]
-layout_mode = 2
-theme_override_constants/separation = 15
-alignment = 1
-
-[node name="TopBar" type="HBoxContainer" parent="MainContainer/VBox" unique_id=1426716868]
-layout_mode = 2
-alignment = 1
-
-[node name="TitleLabel" type="Label" parent="MainContainer/VBox/TopBar" unique_id=1060873837]
-layout_mode = 2
-text = "🏀 PARLAY 🏀 
-"
-label_settings = SubResource("LabelSettings_kaa0n")
+[node name="SlipLabel" type="Label" parent="LeftPanel/DraftPhase"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 822.0
+offset_bottom = 862.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.7882, 0.702, 0.8392, 1)
+theme_override_font_sizes/font_size = 24
+text = "0/6 picked  |  Odds 1.00x  |  Win P0"
 horizontal_alignment = 1
 
-[node name="Spacer" type="Control" parent="MainContainer/VBox/TopBar" unique_id=761820962]
-layout_mode = 2
-size_flags_horizontal = 3
+[node name="BtnLockIn" type="Button" parent="LeftPanel/DraftPhase"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = 880.0
+offset_right = 80.0
+offset_bottom = 1040.0
+grow_horizontal = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 56
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0.6)
+theme_override_styles/normal = SubResource("sb_orange")
+theme_override_styles/hover = SubResource("sb_orange_hover")
+theme_override_styles/pressed = SubResource("sb_orange_pressed")
+theme_override_styles/disabled = SubResource("sb_orange_disabled")
+theme_override_styles/focus = SubResource("sb_empty")
+text = "BET"
 
-[node name="BtnBack" type="Button" parent="MainContainer/VBox/TopBar" unique_id=1841584554]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-text = "LOBBY"
-
-[node name="DraftPhase" type="HBoxContainer" parent="MainContainer/VBox" unique_id=1454647615]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="MatchupsList" type="VBoxContainer" parent="MainContainer/VBox/DraftPhase" unique_id=746506932]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 2.0
-
-[node name="BetSlip" type="PanelContainer" parent="MainContainer/VBox/DraftPhase" unique_id=468290217]
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_jsgvo")
-
-[node name="SlipVBox" type="VBoxContainer" parent="MainContainer/VBox/DraftPhase/BetSlip" unique_id=1048075426]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="SlipHeader" type="Label" parent="MainContainer/VBox/DraftPhase/BetSlip/SlipVBox" unique_id=576741417]
-layout_mode = 2
-text = "BET SLIP"
-horizontal_alignment = 1
-
-[node name="SelectedTeams" type="Label" parent="MainContainer/VBox/DraftPhase/BetSlip/SlipVBox" unique_id=1410458559]
-layout_mode = 2
-text = "0/5 Selected"
-horizontal_alignment = 1
-
-[node name="OddsLabel" type="Label" parent="MainContainer/VBox/DraftPhase/BetSlip/SlipVBox" unique_id=106198393]
-layout_mode = 2
-text = "Total Odds: 1.00x"
-horizontal_alignment = 1
-
-[node name="BetDropdown" type="OptionButton" parent="MainContainer/VBox/DraftPhase/BetSlip/SlipVBox" unique_id=1190009380]
-layout_mode = 2
-
-[node name="PayoutLabel" type="Label" parent="MainContainer/VBox/DraftPhase/BetSlip/SlipVBox" unique_id=612065045]
-layout_mode = 2
-text = "To Win: ₱0"
-horizontal_alignment = 1
-
-[node name="BtnLockIn" type="Button" parent="MainContainer/VBox/DraftPhase/BetSlip/SlipVBox" unique_id=33867280]
-layout_mode = 2
-text = "LOCK IN BET"
-
-[node name="SimPhase" type="VBoxContainer" parent="MainContainer/VBox" unique_id=733992964]
+[node name="SimPhase" type="VBoxContainer" parent="LeftPanel"]
+unique_name_in_owner = true
 visible = false
-layout_mode = 2
-size_flags_vertical = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 56.0
+offset_top = 150.0
+offset_right = -56.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
 
-[node name="TimerLabel" type="Label" parent="MainContainer/VBox/SimPhase" unique_id=946571844]
+[node name="TimerLabel" type="Label" parent="LeftPanel/SimPhase"]
+unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 44
 text = "LIVE: 15.0s"
-label_settings = SubResource("LabelSettings_jsgvo")
 horizontal_alignment = 1
 
-[node name="LiveGamesList" type="VBoxContainer" parent="MainContainer/VBox/SimPhase" unique_id=704248780]
+[node name="LiveGamesList" type="VBoxContainer" parent="LeftPanel/SimPhase"]
+unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
+theme_override_constants/separation = 18
 
-[node name="BoostContainer" type="CenterContainer" parent="MainContainer/VBox/SimPhase" unique_id=263811450]
-custom_minimum_size = Vector2(0, 80)
+[node name="BoostContainer" type="CenterContainer" parent="LeftPanel/SimPhase"]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="BtnBoost" type="Button" parent="MainContainer/VBox/SimPhase/BoostContainer" unique_id=276588110]
+[node name="BtnBoost" type="Button" parent="LeftPanel/SimPhase/BoostContainer"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_nqd7d")
-text = "⚡ MOMENTUM BOOST: ₱50"
+focus_mode = 0
+theme_override_colors/font_color = Color(0.1, 0.06, 0.12, 1)
+theme_override_colors/font_hover_color = Color(0.1, 0.06, 0.12, 1)
+theme_override_colors/font_pressed_color = Color(0.1, 0.06, 0.12, 1)
+theme_override_colors/font_focus_color = Color(0.1, 0.06, 0.12, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("sb_boost")
+theme_override_styles/hover = SubResource("sb_boost")
+theme_override_styles/pressed = SubResource("sb_boost")
+theme_override_styles/focus = SubResource("sb_empty")
+text = "MOMENTUM BOOST"
 
-[node name="ResultLabel" type="Label" parent="MainContainer/VBox/SimPhase" unique_id=1165102438]
+[node name="ResultLabel" type="Label" parent="LeftPanel/SimPhase"]
+unique_name_in_owner = true
 layout_mode = 2
-label_settings = SubResource("LabelSettings_nqd7d")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 48
 horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BtnContinue" type="Button" parent="LeftPanel/SimPhase"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "BACK TO LOBBY"
+
+[node name="BtnBack" type="Button" parent="LeftPanel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 36.0
+offset_top = 36.0
+offset_right = 116.0
+offset_bottom = 116.0
+focus_mode = 0
+flat = true
+
+[node name="Chevron" type="Line2D" parent="LeftPanel/BtnBack"]
+points = PackedVector2Array(48, 20, 28, 40, 48, 60)
+width = 6.0
+default_color = Color(1, 1, 1, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="BalanceLabel" type="Label" parent="LeftPanel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 56.0
+offset_bottom = 100.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.7843, 0.702, 0.8392, 1)
+theme_override_font_sizes/font_size = 30
+text = "BALANCE: 0"
+horizontal_alignment = 1
+
+[node name="BetRow" type="HBoxContainer" parent="LeftPanel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 120.0
+offset_right = 150.0
+offset_bottom = 176.0
+grow_horizontal = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="BetLabel" type="Label" parent="LeftPanel/BetRow"]
+layout_mode = 2
+theme_type_variation = &"KeyLabel"
+theme_override_font_sizes/font_size = 30
+text = "BET"
+vertical_alignment = 1
+
+[node name="BetDropdown" type="OptionButton" parent="LeftPanel/BetRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 54)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0.45)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("sb_drop")
+theme_override_styles/hover = SubResource("sb_drop_hover")
+theme_override_styles/pressed = SubResource("sb_drop")
+theme_override_styles/disabled = SubResource("sb_drop")
+theme_override_styles/focus = SubResource("sb_empty")
+

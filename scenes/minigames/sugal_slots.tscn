@@ -1,155 +1,280 @@
 [gd_scene format=3 uid="uid://bigsrsb5su6ty"]
 
-[ext_resource type="StyleBox" uid="uid://crhqsq6ha8opt" path="res://scenes/ui/sugalhub_menu_normal.tres" id="1_4etta"]
-[ext_resource type="Script" uid="uid://cd84r7dk12nsu" path="res://scripts/sugal_slots.gd" id="1_qdgcw"]
-[ext_resource type="StyleBox" uid="uid://ncm1nilrecto" path="res://scenes/ui/sugalhub_menu_pressed.tres" id="2_qdgcw"]
-[ext_resource type="StyleBox" uid="uid://cnx6vbjqsa8pl" path="res://scenes/ui/sugalhub_menu_hover.tres" id="3_b8onm"]
+[ext_resource type="Script" uid="uid://cd84r7dk12nsu" path="res://scripts/sugal_slots.gd" id="1_slots"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7hevu"]
-bg_color = Color(0.039215688, 0.039215688, 0.039215688, 1)
-border_width_bottom = 2
-border_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+[sub_resource type="Gradient" id="Gradient_bg"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.2941, 0.1569, 0.3922, 1, 0.0314, 0.0314, 0.3529, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_7hevu"]
-font_size = 32
-font_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bg"]
+gradient = SubResource("Gradient_bg")
+width = 8
+height = 512
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k4o32"]
-content_margin_left = 20.0
-content_margin_top = 20.0
-content_margin_right = 20.0
-content_margin_bottom = 20.0
-bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-shadow_size = 20
+[sub_resource type="StyleBoxFlat" id="sb_drop"]
+bg_color = Color(0.1647, 0.1255, 0.2078, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cqs4o"]
-bg_color = Color(0.039215688, 0.039215688, 0.039215688, 1)
-border_width_top = 2
-border_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+[sub_resource type="StyleBoxFlat" id="sb_drop_hover"]
+bg_color = Color(0.2431, 0.1961, 0.3059, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_k4o32"]
-font_size = 24
-font_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+[sub_resource type="StyleBoxEmpty" id="sb_empty"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_cqs4o"]
-font_size = 20
+[sub_resource type="StyleBoxFlat" id="sb_orange"]
+bg_color = Color(0.949, 0.4157, 0.1059, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
 
-[node name="SugalSlots" type="Control" unique_id=449566977]
+[sub_resource type="StyleBoxFlat" id="sb_orange_hover"]
+bg_color = Color(1, 0.5, 0.2, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
+[sub_resource type="StyleBoxFlat" id="sb_orange_pressed"]
+bg_color = Color(0.8, 0.31, 0.06, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
+[sub_resource type="StyleBoxFlat" id="sb_orange_disabled"]
+bg_color = Color(0.949, 0.4157, 0.1059, 0.4)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
+[sub_resource type="StyleBoxFlat" id="sb_machine_body"]
+bg_color = Color(0.9765, 0.6902, 0.0941, 1)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+
+[sub_resource type="StyleBoxFlat" id="sb_machine_top"]
+bg_color = Color(0.9765, 0.6902, 0.0941, 1)
+corner_radius_top_left = 70
+corner_radius_top_right = 70
+
+[sub_resource type="StyleBoxFlat" id="sb_screen"]
+bg_color = Color(0.1647, 0.0902, 0.1098, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="sb_band"]
+bg_color = Color(0.0980, 0.0510, 0.0706, 1)
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="sb_rod"]
+bg_color = Color(0.5412, 0.5412, 0.5765, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="SugalSlots" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_qdgcw")
+script = ExtResource("1_slots")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1321597604]
+[node name="LeftPanel" type="TextureRect" parent="."]
 layout_mode = 1
-offset_right = 40.0
-offset_bottom = 40.0
-color = Color(0.06666667, 0.011764706, 0.011764706, 1)
+anchors_preset = -1
+anchor_right = 0.485
+anchor_bottom = 1.0
+grow_vertical = 2
+clip_contents = true
+texture = SubResource("GradientTexture2D_bg")
+expand_mode = 1
 
-[node name="MainVBox" type="VBoxContainer" parent="." unique_id=72200752]
+[node name="MachineBody" type="Panel" parent="LeftPanel"]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 262.0
+offset_right = 840.0
+offset_bottom = 1100.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_machine_body")
+
+[node name="MachineTop" type="Panel" parent="LeftPanel"]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 222.0
+offset_right = 802.0
+offset_bottom = 330.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_machine_top")
+
+[node name="Screen" type="Panel" parent="LeftPanel"]
+layout_mode = 0
+offset_left = 166.0
+offset_top = 292.0
+offset_right = 766.0
+offset_bottom = 876.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_screen")
+
+[node name="GameBoard" type="Control" parent="LeftPanel/Screen"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 20.0
+offset_right = 584.0
+offset_bottom = 492.0
+mouse_filter = 2
+
+[node name="WinBand" type="Panel" parent="LeftPanel/Screen"]
+layout_mode = 0
+offset_top = 520.0
+offset_right = 600.0
+offset_bottom = 584.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_band")
+
+[node name="WinLabel" type="Label" parent="LeftPanel/Screen/WinBand"]
+unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -325.5
-offset_top = -340.0
-offset_right = 325.5
-offset_bottom = 340.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 0
-alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7882, 0.702, 0.8392, 1)
+theme_override_font_sizes/font_size = 28
+text = "PRESS SPIN"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="TopBar" type="PanelContainer" parent="MainVBox" unique_id=1190864197]
-custom_minimum_size = Vector2(0, 80)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_7hevu")
+[node name="Lever" type="Control" parent="LeftPanel"]
+layout_mode = 0
+offset_left = 790.0
+offset_top = 330.0
+offset_right = 900.0
+offset_bottom = 670.0
+mouse_filter = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MainVBox/TopBar" unique_id=19485410]
-layout_mode = 2
-alignment = 1
+[node name="Rod" type="Panel" parent="LeftPanel/Lever"]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 70.0
+offset_right = 69.0
+offset_bottom = 290.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_rod")
 
-[node name="Title" type="Label" parent="MainVBox/TopBar/HBoxContainer" unique_id=1049525377]
-layout_mode = 2
-text = "SKUTTER"
-label_settings = SubResource("LabelSettings_7hevu")
-
-[node name="GridCenter" type="CenterContainer" parent="MainVBox" unique_id=729657666]
-custom_minimum_size = Vector2(424, 352)
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="GridFrame" type="PanelContainer" parent="MainVBox/GridCenter" unique_id=1801542503]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_k4o32")
-
-[node name="GameBoard" type="Control" parent="MainVBox/GridCenter/GridFrame" unique_id=674504017]
-custom_minimum_size = Vector2(425, 357)
-layout_mode = 2
-
-[node name="BottomBar" type="PanelContainer" parent="MainVBox" unique_id=1118824524]
-custom_minimum_size = Vector2(0, 120)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_cqs4o")
-
-[node name="MarginContainer" type="MarginContainer" parent="MainVBox/BottomBar" unique_id=45170754]
-layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MainVBox/BottomBar/MarginContainer" unique_id=1080572683]
-layout_mode = 2
-
-[node name="StatsBox" type="VBoxContainer" parent="MainVBox/BottomBar/MarginContainer/HBoxContainer" unique_id=28709559]
-layout_mode = 2
-
-[node name="BalanceLabel" type="Label" parent="MainVBox/BottomBar/MarginContainer/HBoxContainer/StatsBox" unique_id=1520109236]
-layout_mode = 2
-label_settings = SubResource("LabelSettings_k4o32")
-
-[node name="WinLabel" type="Label" parent="MainVBox/BottomBar/MarginContainer/HBoxContainer/StatsBox" unique_id=1501432283]
-layout_mode = 2
-text = "BALANCE: ₱0"
-label_settings = SubResource("LabelSettings_cqs4o")
-
-[node name="BetDropdown" type="OptionButton" parent="MainVBox/BottomBar/MarginContainer/HBoxContainer" unique_id=180461110]
-custom_minimum_size = Vector2(150, 0)
-layout_mode = 2
+[node name="BtnSpin" type="Button" parent="LeftPanel/Lever"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 110.0
+offset_bottom = 110.0
 focus_mode = 0
-
-[node name="BtnSpin" type="Button" parent="MainVBox/BottomBar/MarginContainer/HBoxContainer" unique_id=1225550547]
-custom_minimum_size = Vector2(180, 0)
-layout_mode = 2
-theme_override_styles/normal = ExtResource("1_4etta")
-theme_override_styles/pressed = ExtResource("2_qdgcw")
-theme_override_styles/hover = ExtResource("3_b8onm")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0.6)
+theme_override_styles/normal = SubResource("sb_orange")
+theme_override_styles/hover = SubResource("sb_orange_hover")
+theme_override_styles/pressed = SubResource("sb_orange_pressed")
+theme_override_styles/disabled = SubResource("sb_orange_disabled")
+theme_override_styles/focus = SubResource("sb_empty")
 text = "SPIN"
 
-[node name="Spacer" type="Control" parent="MainVBox/BottomBar/MarginContainer/HBoxContainer" unique_id=1350172421]
-custom_minimum_size = Vector2(20, 0)
-layout_mode = 2
-
-[node name="BtnBack" type="Button" parent="MainVBox/BottomBar/MarginContainer/HBoxContainer" unique_id=2001348229]
-custom_minimum_size = Vector2(120, 0)
-layout_mode = 2
+[node name="BtnBack" type="Button" parent="LeftPanel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 36.0
+offset_top = 36.0
+offset_right = 116.0
+offset_bottom = 116.0
 focus_mode = 0
-theme_override_styles/normal = ExtResource("1_4etta")
-theme_override_styles/pressed = ExtResource("2_qdgcw")
-theme_override_styles/hover = ExtResource("3_b8onm")
-text = "LOBBY"
+flat = true
+
+[node name="Chevron" type="Line2D" parent="LeftPanel/BtnBack"]
+points = PackedVector2Array(48, 20, 28, 40, 48, 60)
+width = 6.0
+default_color = Color(1, 1, 1, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="BalanceLabel" type="Label" parent="LeftPanel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 56.0
+offset_bottom = 100.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.7843, 0.702, 0.8392, 1)
+theme_override_font_sizes/font_size = 30
+text = "BALANCE: 0"
+horizontal_alignment = 1
+
+[node name="BetRow" type="HBoxContainer" parent="LeftPanel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 120.0
+offset_right = 150.0
+offset_bottom = 176.0
+grow_horizontal = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="BetLabel" type="Label" parent="LeftPanel/BetRow"]
+layout_mode = 2
+theme_type_variation = &"KeyLabel"
+theme_override_font_sizes/font_size = 30
+text = "BET"
+vertical_alignment = 1
+
+[node name="BetDropdown" type="OptionButton" parent="LeftPanel/BetRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 54)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0.45)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("sb_drop")
+theme_override_styles/hover = SubResource("sb_drop_hover")
+theme_override_styles/pressed = SubResource("sb_drop")
+theme_override_styles/disabled = SubResource("sb_drop")
+theme_override_styles/focus = SubResource("sb_empty")
+
