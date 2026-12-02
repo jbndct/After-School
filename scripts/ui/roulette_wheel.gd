@@ -22,11 +22,13 @@ const INNER := Color("#222222")
 const INNER_EDGE := Color("#2E2E2E")
 
 
+func _ready() -> void:
+	pivot_offset = size / 2.0
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED:
 		pivot_offset = size / 2.0
 		queue_redraw()
-
 
 func color_of(i: int) -> String:
 	if i == 0:

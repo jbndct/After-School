@@ -152,9 +152,12 @@ func _execute_spin(target_color: String, near_miss_color: String, forced_loss: b
 	var target_angle := fposmod(-(slice_index * step + offset * step), TAU)
 	var current_angle := fposmod(wheel.rotation, TAU)
 	var travel := fposmod(target_angle - current_angle, TAU) + TAU * randi_range(5, 7)
+	
+	wheel.pivot_offset = wheel.size / 2.0
 
 	var tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tween.tween_property(wheel, "rotation", wheel.rotation + travel, 5.0)
+	
 	await tween.finished
 	_end_spin(slice_index, target_color)
 
