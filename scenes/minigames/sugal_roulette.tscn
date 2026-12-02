@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://lwbefa08jyrg"]
 
 [ext_resource type="Script" uid="uid://bbj73ii6eubvj" path="res://scripts/sugal_roulette.gd" id="1_roul"]
-[ext_resource type="Script" path="res://scripts/ui/roulette_wheel.gd" id="2_wheel"]
+[ext_resource type="Script" uid="uid://l8hwfysuxfqh" path="res://scripts/ui/roulette_wheel.gd" id="2_wheel"]
 
 [sub_resource type="Gradient" id="Gradient_bg"]
-offsets = PackedFloat32Array(0, 1)
 colors = PackedColorArray(0.2941, 0.1569, 0.3922, 1, 0.0314, 0.0314, 0.3529, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_bg"]
@@ -14,39 +13,8 @@ height = 512
 fill_from = Vector2(0.5, 0)
 fill_to = Vector2(0.5, 1)
 
-[sub_resource type="StyleBoxFlat" id="sb_drop"]
-bg_color = Color(0.1647, 0.1255, 0.2078, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-content_margin_left = 18.0
-content_margin_top = 6.0
-content_margin_right = 18.0
-content_margin_bottom = 6.0
-
-[sub_resource type="StyleBoxFlat" id="sb_drop_hover"]
-bg_color = Color(0.2431, 0.1961, 0.3059, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-content_margin_left = 18.0
-content_margin_top = 6.0
-content_margin_right = 18.0
-content_margin_bottom = 6.0
-
-[sub_resource type="StyleBoxEmpty" id="sb_empty"]
-
 [sub_resource type="StyleBoxFlat" id="sb_orange"]
 bg_color = Color(0.949, 0.4157, 0.1059, 1)
-corner_radius_top_left = 200
-corner_radius_top_right = 200
-corner_radius_bottom_right = 200
-corner_radius_bottom_left = 200
-
-[sub_resource type="StyleBoxFlat" id="sb_orange_hover"]
-bg_color = Color(1, 0.5, 0.2, 1)
 corner_radius_top_left = 200
 corner_radius_top_right = 200
 corner_radius_bottom_right = 200
@@ -59,12 +27,21 @@ corner_radius_top_right = 200
 corner_radius_bottom_right = 200
 corner_radius_bottom_left = 200
 
+[sub_resource type="StyleBoxFlat" id="sb_orange_hover"]
+bg_color = Color(1, 0.5, 0.2, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
 [sub_resource type="StyleBoxFlat" id="sb_orange_disabled"]
 bg_color = Color(0.949, 0.4157, 0.1059, 0.4)
 corner_radius_top_left = 200
 corner_radius_top_right = 200
 corner_radius_bottom_right = 200
 corner_radius_bottom_left = 200
+
+[sub_resource type="StyleBoxEmpty" id="sb_empty"]
 
 [sub_resource type="StyleBoxFlat" id="sb_green"]
 bg_color = Color(0.0784, 0.5294, 0.3529, 1)
@@ -87,7 +64,29 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="SugalRoulette" type="Control"]
+[sub_resource type="StyleBoxFlat" id="sb_drop"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(0.1647, 0.1255, 0.2078, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="sb_drop_hover"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(0.2431, 0.1961, 0.3059, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="SugalRoulette" type="Control" unique_id=1471804887]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -96,20 +95,19 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_roul")
 
-[node name="LeftPanel" type="TextureRect" parent="."]
+[node name="LeftPanel" type="TextureRect" parent="." unique_id=1948324292]
+clip_contents = true
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.485
 anchor_bottom = 1.0
 grow_vertical = 2
-clip_contents = true
 texture = SubResource("GradientTexture2D_bg")
 expand_mode = 1
 
-[node name="Wheel" type="Control" parent="LeftPanel"]
+[node name="Wheel" type="Control" parent="LeftPanel" unique_id=1181522427]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.85
 anchor_right = 0.5
@@ -120,13 +118,12 @@ offset_right = 568.0
 offset_bottom = 568.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(568, 568)
 mouse_filter = 2
 script = ExtResource("2_wheel")
-mode = 0
 
-[node name="WheelStatic" type="Control" parent="LeftPanel"]
+[node name="WheelStatic" type="Control" parent="LeftPanel" unique_id=1804966377]
 layout_mode = 1
-anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.85
 anchor_right = 0.5
@@ -137,11 +134,12 @@ offset_right = 568.0
 offset_bottom = 568.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(568, 568)
 mouse_filter = 2
 script = ExtResource("2_wheel")
 mode = 1
 
-[node name="BtnSpin" type="Button" parent="LeftPanel"]
+[node name="BtnSpin" type="Button" parent="LeftPanel" unique_id=368158262]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
@@ -156,21 +154,21 @@ offset_bottom = 87.0
 grow_horizontal = 2
 grow_vertical = 2
 focus_mode = 0
-theme_override_font_sizes/font_size = 44
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(1, 1, 1, 0.6)
+theme_override_font_sizes/font_size = 44
 theme_override_styles/normal = SubResource("sb_orange")
-theme_override_styles/hover = SubResource("sb_orange_hover")
 theme_override_styles/pressed = SubResource("sb_orange_pressed")
+theme_override_styles/hover = SubResource("sb_orange_hover")
 theme_override_styles/disabled = SubResource("sb_orange_disabled")
 theme_override_styles/focus = SubResource("sb_empty")
 text = "SPIN"
 
-[node name="ColorRow" type="HBoxContainer" parent="LeftPanel"]
+[node name="ColorRow" type="HBoxContainer" parent="LeftPanel" unique_id=701211826]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -183,67 +181,67 @@ grow_horizontal = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="BtnGreen" type="Button" parent="LeftPanel/ColorRow"]
+[node name="BtnGreen" type="Button" parent="LeftPanel/ColorRow" unique_id=356134676]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(190, 56)
 layout_mode = 2
-focus_mode = 0
 tooltip_text = "GREEN pays 7x"
+focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(1, 1, 1, 0.5)
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("sb_green")
-theme_override_styles/hover = SubResource("sb_green")
 theme_override_styles/pressed = SubResource("sb_green")
+theme_override_styles/hover = SubResource("sb_green")
 theme_override_styles/disabled = SubResource("sb_green")
 theme_override_styles/focus = SubResource("sb_empty")
 text = "GREEN"
 
-[node name="BtnRed" type="Button" parent="LeftPanel/ColorRow"]
+[node name="BtnRed" type="Button" parent="LeftPanel/ColorRow" unique_id=807721295]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(190, 56)
 layout_mode = 2
-focus_mode = 0
 tooltip_text = "RED pays 2x"
+focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(1, 1, 1, 0.5)
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("sb_red")
-theme_override_styles/hover = SubResource("sb_red")
 theme_override_styles/pressed = SubResource("sb_red")
+theme_override_styles/hover = SubResource("sb_red")
 theme_override_styles/disabled = SubResource("sb_red")
 theme_override_styles/focus = SubResource("sb_empty")
 text = "RED"
 
-[node name="BtnBlack" type="Button" parent="LeftPanel/ColorRow"]
+[node name="BtnBlack" type="Button" parent="LeftPanel/ColorRow" unique_id=777412637]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(190, 56)
 layout_mode = 2
-focus_mode = 0
 tooltip_text = "BLACK pays 2x"
+focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(1, 1, 1, 0.5)
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("sb_black")
-theme_override_styles/hover = SubResource("sb_black")
 theme_override_styles/pressed = SubResource("sb_black")
+theme_override_styles/hover = SubResource("sb_black")
 theme_override_styles/disabled = SubResource("sb_black")
 theme_override_styles/focus = SubResource("sb_empty")
 text = "BLACK"
 
-[node name="ResultLabel" type="Label" parent="LeftPanel"]
+[node name="ResultLabel" type="Label" parent="LeftPanel" unique_id=1436748850]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 10
@@ -256,7 +254,7 @@ theme_override_font_sizes/font_size = 26
 text = "PICK A COLOR TO SPIN"
 horizontal_alignment = 1
 
-[node name="BtnBack" type="Button" parent="LeftPanel"]
+[node name="BtnBack" type="Button" parent="LeftPanel" unique_id=863710417]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 36.0
@@ -266,16 +264,15 @@ offset_bottom = 116.0
 focus_mode = 0
 flat = true
 
-[node name="Chevron" type="Line2D" parent="LeftPanel/BtnBack"]
+[node name="Chevron" type="Line2D" parent="LeftPanel/BtnBack" unique_id=1303483318]
 points = PackedVector2Array(48, 20, 28, 40, 48, 60)
 width = 6.0
-default_color = Color(1, 1, 1, 1)
 joint_mode = 2
 begin_cap_mode = 2
 end_cap_mode = 2
 antialiased = true
 
-[node name="BalanceLabel" type="Label" parent="LeftPanel"]
+[node name="BalanceLabel" type="Label" parent="LeftPanel" unique_id=707343917]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 10
@@ -288,7 +285,7 @@ theme_override_font_sizes/font_size = 30
 text = "BALANCE: 0"
 horizontal_alignment = 1
 
-[node name="BetRow" type="HBoxContainer" parent="LeftPanel"]
+[node name="BetRow" type="HBoxContainer" parent="LeftPanel" unique_id=769353850]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 5
@@ -302,26 +299,25 @@ grow_horizontal = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="BetLabel" type="Label" parent="LeftPanel/BetRow"]
+[node name="BetLabel" type="Label" parent="LeftPanel/BetRow" unique_id=1866091300]
 layout_mode = 2
 theme_type_variation = &"KeyLabel"
 theme_override_font_sizes/font_size = 30
 text = "BET"
 vertical_alignment = 1
 
-[node name="BetDropdown" type="OptionButton" parent="LeftPanel/BetRow"]
+[node name="BetDropdown" type="OptionButton" parent="LeftPanel/BetRow" unique_id=291928750]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(170, 54)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(1, 1, 1, 0.45)
 theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("sb_drop")
-theme_override_styles/hover = SubResource("sb_drop_hover")
 theme_override_styles/pressed = SubResource("sb_drop")
+theme_override_styles/hover = SubResource("sb_drop_hover")
 theme_override_styles/disabled = SubResource("sb_drop")
 theme_override_styles/focus = SubResource("sb_empty")
-

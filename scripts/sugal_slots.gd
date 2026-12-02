@@ -21,6 +21,7 @@ const COLOR_WARN := Color("#FF6B6B")
 @onready var bet_dropdown: OptionButton = %BetDropdown
 @onready var btn_spin: Button = %BtnSpin
 @onready var btn_back: Button = %BtnBack
+@onready var lever_rod: Panel = $LeftPanel/Lever/Rod
 
 var hub_controller: Node = null
 var grid_nodes: Array = []
@@ -29,10 +30,17 @@ var current_bet: int = 100
 var spin_total_win: int = 0
 var is_spinning: bool = false
 
+var spin_button_home: Vector2
+var rod_home_position: Vector2
+var rod_home_size: Vector2
+
 func _ready() -> void:
 	_setup_grid()
 	_setup_ui()
 	_update_balance_display()
+	spin_button_home = btn_spin.position
+	rod_home_position = lever_rod.position
+	rod_home_size = lever_rod.size
 
 func _setup_grid() -> void:
 	for c in range(COLS):
@@ -86,12 +94,63 @@ func _go_back() -> void:
 	else:
 		push_warning("Slots: no hub to return to (is this scene running on its own?)")
 
-# the SPIN knob is pulled down like a lever
+# Pulls the Spin knob and rod down together, then springs them back.
 func _pull_lever() -> void:
-	var start_y: float = btn_spin.position.y
-	var tw = create_tween()
-	tw.tween_property(btn_spin, "position:y", start_y + 90.0, 0.15).set_ease(Tween.EASE_OUT)
-	tw.tween_property(btn_spin, "position:y", start_y, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	const PULL_DISTANCE := 150.0
+
+	# Start from the original positions in case the lever was previously animated.
+	btn_spin.position = spin_button_home
+	lever_rod.position = rod_home_position
+	lever_rod.size = rod_home_size
+
+	var pull_tween := create_tween().set_parallel(true)
+
+	# Pull the knob down while shortening the visible rod.
+	pull_tween.tween_property(
+		btn_spin,
+		"position:y",
+		spin_button_home.y + PULL_DISTANCE,
+		0.25
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+	pull_tween.tween_property(
+		lever_rod,
+		"position:y",
+		rod_home_position.y + PULL_DISTANCE,
+		0.25
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+	pull_tween.tween_property(
+		lever_rod,
+		"size:y",
+		maxf(rod_home_size.y - PULL_DISTANCE, 20.0),
+		0.25
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+	# Brief pause at the bottom, then spring the lever back up.
+	pull_tween.chain().tween_interval(0.06)
+	pull_tween.set_parallel(true)
+
+	pull_tween.tween_property(
+		btn_spin,
+		"position",
+		spin_button_home,
+		0.38
+	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+	pull_tween.tween_property(
+		lever_rod,
+		"position",
+		rod_home_position,
+		0.38
+	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+	pull_tween.tween_property(
+		lever_rod,
+		"size",
+		rod_home_size,
+		0.38
+	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func _on_spin_pressed() -> void:
 	if is_spinning:
@@ -114,7 +173,6 @@ func _on_spin_pressed() -> void:
 	spin_total_win = 0
 	win_label.text = "SPINNING..."
 	win_label.add_theme_color_override("font_color", COLOR_TEXT)
-	btn_spin.disabled = true
 	btn_back.disabled = true
 	bet_dropdown.disabled = true
 	_clear_board()
