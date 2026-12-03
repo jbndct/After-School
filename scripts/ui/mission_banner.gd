@@ -24,7 +24,7 @@ func _ready() -> void:
 	add_child(_sfx_player)
 
 
-func show_mission(message: String, title: String = "MISSION:") -> void:
+func show_mission(message: String, title: String = "") -> void:
 	visible = true
 	text.text = "[b]%s[/b] %s" % [title, message]
 

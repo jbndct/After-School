@@ -24,12 +24,6 @@ size = Vector2(907, 289.75)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nokxu"]
 size = Vector2(5189, 46.5)
 
-[sub_resource type="LabelSettings" id="LabelSettings_5m0si"]
-font = ExtResource("3_5m0si")
-font_size = 40
-font_color = Color(0.2710485, 0.7376744, 0.5742666, 1)
-shadow_size = 0
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t23v0"]
 size = Vector2(180.75, 1159.5)
 
@@ -107,17 +101,6 @@ color = Color(0.14509805, 0.14509805, 0.14509805, 0)
 
 [node name="Player" parent="." unique_id=1915667930 instance=ExtResource("4_7vr8w")]
 position = Vector2(217, 673)
-
-[node name="ObjectiveLabel" type="Label" parent="Player" unique_id=1445627522]
-offset_left = -449.0
-offset_top = -175.0
-offset_right = 438.0
-offset_bottom = -123.0
-text = "Objective: ..."
-label_settings = SubResource("LabelSettings_5m0si")
-horizontal_alignment = 1
-vertical_alignment = 1
-uppercase = true
 
 [node name="SmartphoneUi2" parent="Player" unique_id=351376932 instance=ExtResource("7_5m0si")]
 
