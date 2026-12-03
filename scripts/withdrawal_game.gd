@@ -16,14 +16,14 @@ const PLACEHOLDER := Color("#D9D9D9")
 const ADS_ARE_TRAPS := true
 
 # The thoughts that slide across the screen. Add or change lines freely.
-const THOUGHTS := ["Isa na lang...", "isa pa!", "Ayoko na", "baka sa sunod swerte"]
+const THOUGHTS := ["Isa na lang...", "isa pa!", "Ayoko na", "baka swertehin na!"]
 
 @export var required_clicks: int = 3
-@export var max_x_on_screen: int = 3
-@export var x_lifetime: float = 3.2
-@export var max_ads: int = 7
-@export var ad_lifetime: float = 4.5
-@export var ad_interval: float = 0.9
+@export var max_x_on_screen: int = 1
+@export var x_lifetime: float = 0.3
+@export var max_ads: int = 6
+@export var ad_lifetime: float = 0.4
+@export var ad_interval: float = 0.4
 @export var thought_interval: float = 1.7
 ## Optional pictures for the ads (a small icon and a big banner). Gray boxes are used when empty.
 @export var ad_icon: Texture2D
@@ -332,7 +332,7 @@ func _spawn_thought() -> void:
 	var lbl := Label.new()
 	lbl.text = THOUGHTS.pick_random()
 	lbl.theme_type_variation = &"KeyLabel"
-	lbl.add_theme_font_size_override("font_size", 36)
+	lbl.add_theme_font_size_override("font_size", 18)
 	lbl.add_theme_color_override("font_color", BROWN)
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

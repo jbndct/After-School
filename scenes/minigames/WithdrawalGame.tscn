@@ -80,10 +80,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -320.0
-offset_top = -250.0
-offset_right = -70.0
-offset_bottom = -50.0
+offset_left = -120.0
+offset_top = -130.0
+offset_right = -61.0
+offset_bottom = -74.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
@@ -92,7 +92,7 @@ theme_override_constants/separation = -10
 [node name="ScoreTitle" type="Label" parent="ScoreBox" unique_id=1974384398]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.86, 0.83, 0.79, 0.9)
-theme_override_font_sizes/font_size = 44
+theme_override_font_sizes/font_size = 18
 text = "Score"
 horizontal_alignment = 1
 
@@ -101,7 +101,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"KeyLabel"
 theme_override_colors/font_color = Color(0.82, 0.78, 0.72, 0.95)
-theme_override_font_sizes/font_size = 120
+theme_override_font_sizes/font_size = 32
 text = "0/3"
 horizontal_alignment = 1
 
