@@ -1,9 +1,11 @@
 # res://scripts/street.gd
 extends Node2D
 
+const MISSION_BANNER_SCENE := preload("res://scenes/ui/MissionBanner.tscn")
+
 @onready var player = $Player
 @onready var objective_label = $Player/ObjectiveLabel
-@onready var mission_label: Label = get_node_or_null("MissionBubble/BubblePanel/MissionLabel")
+@onready var mission_banner: Control = _get_or_create_banner()
 
 @onready var home_label = $HomeEntrance/Label
 @onready var job_label = get_node_or_null("JobEntrance/Label")
@@ -11,6 +13,28 @@ extends Node2D
 
 var current_door: String = ""
 var expected_destination: String = ""
+var _last_banner_msg: String = ""
+
+func _get_or_create_banner() -> Control:
+	var existing := find_child("MissionBanner", true, false) as Control
+	if existing:
+		return existing
+	var layer := CanvasLayer.new()
+	layer.name = "MissionLayer"
+	layer.layer = 10
+	add_child(layer)
+	var inst := MISSION_BANNER_SCENE.instantiate() as Control
+	inst.name = "MissionBanner"
+	layer.add_child(inst)
+	return inst
+
+func _set_mission(message: String, title: String = "MISSION:") -> void:
+	if objective_label:
+		objective_label.text = message
+	if mission_banner and mission_banner.has_method("show_mission"):
+		if message != _last_banner_msg:
+			_last_banner_msg = message
+			mission_banner.show_mission(message, title)
 
 func _ready() -> void:
 	if RunState.interruption_return_x != 0.0:
@@ -30,14 +54,7 @@ func _ready() -> void:
 		DialogManager.dialog_finished.connect(_on_dialogue_finished)
 
 	setup_street_state()
-
 	AudioManager.play_bgm("bgm_hub")
-
-func _set_mission(text: String) -> void:
-	if objective_label:
-		objective_label.text = text
-	if mission_label:
-		mission_label.text = text
 
 func setup_street_state() -> void:
 	var phase = RunState.current_phase
@@ -78,11 +95,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		if current_door == expected_destination:
 			var arrow = player.get_node_or_null("TutorialArrow")
 			if arrow: arrow.set_target(null)
+			if mission_banner and mission_banner.has_method("hide_mission"):
+				mission_banner.hide_mission()
 
 			SceneManager.advance_story("street")
 		else:
-			_set_mission(DialogManager.get_text("warn_street_wrong_way"))
+			_set_mission(DialogManager.get_text("warn_street_wrong_way"), "WARNING:")
 			await get_tree().create_timer(2.0).timeout
+			_last_banner_msg = ""
 			setup_street_state()
 
 func _on_home_entrance_body_entered(body: Node2D) -> void:
