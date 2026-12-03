@@ -1,14 +1,38 @@
 # res://scripts/school.gd
 extends Node2D
 
+const MISSION_BANNER_SCENE := preload("res://scenes/ui/MissionBanner.tscn")
+
 @onready var player = $Player
 @onready var objective_label = $Player/ObjectiveLabel
-@onready var mission_label: Label = get_node_or_null("MissionBubble/BubblePanel/MissionLabel")
+@onready var mission_banner: Control = _get_or_create_banner()
 @onready var interact_prompt = $InteractableItem/InteractPrompt
 @onready var door_prompt = $ExitDoor/DoorPrompt
 
 var player_in_interact_zone: bool = false
 var player_at_door: bool = false
+var _last_banner_msg: String = ""
+
+func _get_or_create_banner() -> Control:
+	var existing := find_child("MissionBanner", true, false) as Control
+	if existing:
+		return existing
+	var layer := CanvasLayer.new()
+	layer.name = "MissionLayer"
+	layer.layer = 10
+	add_child(layer)
+	var inst := MISSION_BANNER_SCENE.instantiate() as Control
+	inst.name = "MissionBanner"
+	layer.add_child(inst)
+	return inst
+
+func _set_mission(message: String, title: String = "MISSION:") -> void:
+	if objective_label:
+		objective_label.text = message
+	if mission_banner and mission_banner.has_method("show_mission"):
+		if message != _last_banner_msg:
+			_last_banner_msg = message
+			mission_banner.show_mission(message, title)
 
 func _ready() -> void:
 	if RunState.previous_location == "scholarship":
@@ -24,12 +48,6 @@ func _ready() -> void:
 
 	update_state()
 	AudioManager.play_bgm("bgm_hub")
-
-func _set_mission(text: String) -> void:
-	if objective_label:
-		objective_label.text = text
-	if mission_label:
-		mission_label.text = text
 
 func update_state() -> void:
 	var arrow = player.get_node_or_null("TutorialArrow")
@@ -71,20 +89,26 @@ func _unhandled_input(event: InputEvent) -> void:
 			if RunState.previous_location != "scholarship":
 				var arrow = player.get_node_or_null("TutorialArrow")
 				if arrow: arrow.set_target(null)
+				if mission_banner and mission_banner.has_method("hide_mission"):
+					mission_banner.hide_mission()
 				SceneManager.load_scene("scholarship")
 			else:
-				_set_mission(DialogManager.get_text("warn_school_exam_done"))
+				_set_mission(DialogManager.get_text("warn_school_exam_done"), "WARNING:")
 				await get_tree().create_timer(2.0).timeout
+				_last_banner_msg = ""
 				update_state()
 
 		elif player_at_door:
 			if RunState.previous_location == "scholarship":
 				var arrow = player.get_node_or_null("TutorialArrow")
 				if arrow: arrow.set_target(null)
+				if mission_banner and mission_banner.has_method("hide_mission"):
+					mission_banner.hide_mission()
 				SceneManager.advance_story("school")
 			else:
-				_set_mission(DialogManager.get_text("warn_school_no_exam"))
+				_set_mission(DialogManager.get_text("warn_school_no_exam"), "WARNING:")
 				await get_tree().create_timer(2.0).timeout
+				_last_banner_msg = ""
 				update_state()
 
 func _on_dialogue_finished() -> void:
