@@ -4,6 +4,7 @@ extends MinigameBase
 const SLOTS_SCENE := "res://scenes/minigames/sugal_slots.tscn"
 const PARLAY_SCENE := "res://scenes/minigames/sugal_parlay.tscn"
 const ROULETTE_SCENE := "res://scenes/minigames/sugal_roulette.tscn"
+const WITHDRAWAL_SCENE := "res://scenes/minigames/WithdrawalGame.tscn"
 
 @onready var game_container: Control = %GameContainer
 @onready var menu_ui: Control = %MenuUI
@@ -12,19 +13,12 @@ const ROULETTE_SCENE := "res://scenes/minigames/sugal_roulette.tscn"
 @onready var btn_roulette: TextureButton = %BtnRoulette
 @onready var btn_exit: TextureButton = %BtnExit
 
-@onready var withdrawal_overlay: CanvasItem = %WithdrawalOverlay
-@onready var panic_label: Label = %PanicLabel
-@onready var thought_label: Label = %IntrusiveThoughtLabel
-@onready var moving_exit_btn: Button = %MovingExitButton
-@onready var fake_buttons_container: Control = %FakeButtonsContainer
-
 var required_exit_clicks: int = 0
-var current_exit_clicks: int = 0
 var withdrawal_active: bool = false
 var is_exiting: bool = false
-var move_timer: Timer
 
 var active_game_instance: Node = null
+var withdrawal_instance: Node = null
 
 func _ready() -> void:
 	AudioManager.play_bgm("bgm_sugal")
@@ -40,9 +34,6 @@ func _ready() -> void:
 	GameState.sugal_session_active = true
 	
 	_setup_button_connections()
-	_setup_withdrawal_system()
-	
-	withdrawal_overlay.hide()
 	show_menu()
 
 func _setup_button_connections() -> void:
@@ -65,17 +56,6 @@ func _setup_tile(tile: TextureButton) -> void:
 
 func _tile_scale(tile: Control, amount: float) -> void:
 	create_tween().tween_property(tile, "scale", Vector2(amount, amount), 0.12)
-
-func _setup_withdrawal_system() -> void:
-	move_timer = Timer.new()
-	move_timer.wait_time = 1.0
-	move_timer.timeout.connect(_move_all_buttons)
-	add_child(move_timer)
-	
-	moving_exit_btn.pressed.connect(_on_moving_exit_pressed)
-	for fake_btn in fake_buttons_container.get_children():
-		if fake_btn is Button:
-			fake_btn.pressed.connect(_on_trap_button_pressed)
 
 func show_menu() -> void:
 	menu_ui.show()
@@ -136,6 +116,8 @@ func increment_play_count() -> void:
 	RunState.set_meta("sugal_plays", total_plays + 1)
 	RunState.gambling_attempted = true
 
+# ---------------- cash out = the withdrawal mini game ----------------
+
 func _on_cash_out_pressed() -> void:
 	AudioManager.play_sfx("sfx_ui_click")
 	if withdrawal_active: return
@@ -143,51 +125,26 @@ func _on_cash_out_pressed() -> void:
 	# Increment the actual visit tracker first
 	GameState.sugal_visits += 1
 	
-	# Add 2 so Visit 1 requires 3 clicks, Visit 2 requires 4, etc.
+	# Visit 1 requires 3 X clicks, visit 2 requires 4, etc.
 	required_exit_clicks = GameState.sugal_visits + 2
 	
 	if required_exit_clicks <= 0:
 		execute_exit()
 		return
+
+	if not ResourceLoader.exists(WITHDRAWAL_SCENE):
+		push_error("SugalHub: withdrawal scene missing at " + WITHDRAWAL_SCENE + " (leaving without the mini game)")
+		execute_exit()
+		return
 	
 	withdrawal_active = true
-	current_exit_clicks = 0
 	menu_ui.hide()
-	withdrawal_overlay.show()
-	withdrawal_overlay.modulate.a = 0
 	AudioManager.play_sfx("sfx_heartbeat_fast")
-	
-	var tween = create_tween()
-	tween.tween_property(withdrawal_overlay, "modulate:a", 1.0, 0.3)
-	panic_label.text = "Ayoko pa umalis. Ansaya pala nito. \n CLICK 'CONFIRM EXIT' TO LEAVE\nPROGRESS: 0/" + str(required_exit_clicks)
-	_move_all_buttons()
-	move_timer.start()
 
-func _move_all_buttons() -> void:
-	var screen_size = get_viewport().get_visible_rect().size
-	moving_exit_btn.position = Vector2(randf_range(50, screen_size.x - 300), randf_range(160, screen_size.y - 140))
-	for fake_btn in fake_buttons_container.get_children():
-		if fake_btn is Button:
-			fake_btn.position = Vector2(randf_range(50, screen_size.x - 300), randf_range(160, screen_size.y - 140))
-
-func _on_moving_exit_pressed() -> void:
-	AudioManager.play_sfx("sfx_ui_click")
-	current_exit_clicks += 1
-	if current_exit_clicks >= required_exit_clicks: 
-		execute_exit()
-	else:
-		panic_label.text = "Ayoko pa umalis. Ansaya pala nito. \n CLICK 'CONFIRM EXIT' TO LEAVE\nPROGRESS: " + str(current_exit_clicks) + "/" + str(required_exit_clicks)
-		_move_all_buttons()
-		move_timer.start()
-
-func _on_trap_button_pressed() -> void:
-	AudioManager.play_sfx("sfx_error_buzz")
-	panic_label.text = "Ayoko pa umalis. Ansaya pala nito. \n CLICK 'CONFIRM EXIT' TO LEAVE\nPROGRESS: 0/" + str(required_exit_clicks)
-	current_exit_clicks = 0
-	thought_label.text = "Ador: Just one more bet... maybe I can win it back."
-	_move_all_buttons()
-	move_timer.start()
-	_shake_ui(withdrawal_overlay)
+	withdrawal_instance = load(WITHDRAWAL_SCENE).instantiate()
+	withdrawal_instance.required_clicks = required_exit_clicks
+	withdrawal_instance.completed.connect(execute_exit)
+	add_child(withdrawal_instance)
 
 func _shake_ui(node: Control) -> void:
 	var tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -201,5 +158,4 @@ func execute_exit() -> void:
 	if is_exiting: return
 	is_exiting = true
 	GameState.sugal_session_active = false
-	move_timer.stop()
 	finish_game(true)

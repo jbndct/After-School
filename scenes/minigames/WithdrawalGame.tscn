@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://qehxh2x4dgcr"]
+
+[ext_resource type="Script" uid="uid://gmtyxr6esxrx" path="res://scripts/withdrawal_game.gd" id="1_wg"]
+
+[node name="WithdrawalGame" type="Control" unique_id=327959576]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wg")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=845750638]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.1137, 0.149, 0.1922, 1)
+
+[node name="Face" type="TextureRect" parent="." unique_id=294554288]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1238476733]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="AdLayer" type="Control" parent="." unique_id=541339791]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ThoughtLayer" type="Control" parent="." unique_id=1500339346]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="XLayer" type="Control" parent="." unique_id=1796474019]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ScoreBox" type="VBoxContainer" parent="." unique_id=1142994937]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -130.0
+offset_right = -61.0
+offset_bottom = -74.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = -10
+
+[node name="ScoreTitle" type="Label" parent="ScoreBox" unique_id=1974384398]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.83, 0.79, 0.9)
+theme_override_font_sizes/font_size = 18
+text = "Score"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="ScoreBox" unique_id=725518037]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"KeyLabel"
+theme_override_colors/font_color = Color(0.82, 0.78, 0.72, 0.95)
+theme_override_font_sizes/font_size = 32
+text = "0/3"
+horizontal_alignment = 1
+
+[node name="Flash" type="ColorRect" parent="." unique_id=1696617192]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.1, 0.1, 1)
