@@ -2,15 +2,11 @@
 extends Node2D
 
 const MISSION_BANNER_SCENE := preload("res://scenes/ui/MissionBanner.tscn")
-const GAME_THEME: Theme = preload("uid://yxbe4yjhg44k")
-
-@export var custom_theme: Theme = GAME_THEME
 
 # Smart lookups: Finds the nodes automatically to prevent crashes
 @onready var player = find_child("Player", true, false)
 @onready var instruction_text = find_child("InstructionText", true, false)
 @onready var mission_banner: Control = _get_or_create_banner()
-@onready var skip_button: Button = _get_or_create_skip_button()
 @onready var desk_area = find_child("*Interact*", true, false)
 @onready var door_area = find_child("*Door*", true, false)
 
@@ -19,13 +15,6 @@ enum Step { WALK_LEFT, WALK_RIGHT, LEARN_SPRINT, INTERACT_BED, EXIT_DOOR }
 var current_step: Step = Step.WALK_LEFT
 var sprint_timer: float = 0.0
 var is_exiting: bool = false
-
-func _active_theme() -> Theme:
-	return custom_theme if custom_theme != null else GAME_THEME
-
-func _apply_theme_to_control(ctrl: Control) -> void:
-	if ctrl and _active_theme():
-		ctrl.theme = _active_theme()
 
 func _get_or_create_banner() -> Control:
 	var existing := find_child("MissionBanner", true, false) as Control
@@ -43,7 +32,6 @@ func _get_or_create_banner() -> Control:
 
 	inst.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inst.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_apply_theme_to_control(inst)
 
 	var top_box := inst.get_node_or_null("Top") as Control
 	if top_box:
@@ -58,37 +46,6 @@ func _get_or_create_banner() -> Control:
 
 	return inst
 
-func _get_or_create_skip_button() -> Button:
-	var existing := find_child("*Skip*", true, false) as Button
-	if existing:
-		_apply_theme_to_control(existing)
-		return existing
-
-	var parent_node: Node = find_child("TutorialUI", true, false)
-	if parent_node == null:
-		var layer := CanvasLayer.new()
-		layer.name = "SkipTutorialLayer"
-		layer.layer = 15
-		add_child(layer)
-		parent_node = layer
-
-	var btn := Button.new()
-	btn.name = "SkipTutorialButton"
-	btn.text = "SKIP TUTORIAL"
-	btn.focus_mode = Control.FOCUS_NONE
-	btn.anchor_left = 1.0
-	btn.anchor_right = 1.0
-	btn.anchor_top = 0.0
-	btn.anchor_bottom = 0.0
-	btn.offset_left = -220.0
-	btn.offset_top = 14.0
-	btn.offset_right = -20.0
-	btn.offset_bottom = 66.0
-	_apply_theme_to_control(btn)
-
-	parent_node.add_child(btn)
-	return btn
-
 func _set_step_mission(title: String, message: String) -> void:
 	if instruction_text:
 		instruction_text.text = "%s %s" % [title, message]
@@ -97,12 +54,6 @@ func _set_step_mission(title: String, message: String) -> void:
 
 func _ready() -> void:
 	AudioManager.play_bgm("bg1.mp3")
-
-	if instruction_text and instruction_text is Control:
-		_apply_theme_to_control(instruction_text as Control)
-
-	if skip_button and not skip_button.pressed.is_connected(_on_skip_tutorial_pressed):
-		skip_button.pressed.connect(_on_skip_tutorial_pressed)
 
 	# Hide all "Press E" prompts at the start
 	if desk_area:
@@ -119,29 +70,6 @@ func _ready() -> void:
 		player.current_state = player.State.FREE
 
 	_update_instructions()
-
-func _on_skip_tutorial_pressed() -> void:
-	if is_exiting:
-		return
-	if has_node("/root/AudioManager"):
-		AudioManager.play_sfx("sfx_ui_click")
-	_exit_tutorial()
-
-func _exit_tutorial() -> void:
-	if is_exiting:
-		return
-	is_exiting = true
-	if skip_button:
-		skip_button.disabled = true
-	if is_instance_valid(player):
-		var tutorial_arrow = player.find_child("TutorialArrow", true, false)
-		if tutorial_arrow and tutorial_arrow.has_method("set_target"):
-			tutorial_arrow.set_target(null)
-	if mission_banner and mission_banner.has_method("hide_mission"):
-		mission_banner.hide_mission()
-	RunState.current_phase = "morning"
-	RunState.previous_location = "tutorial"
-	SceneManager.load_scene("room")
 
 func _process(delta: float) -> void:
 	if is_exiting or not is_instance_valid(player):
@@ -192,7 +120,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	# STEP 5: Check if touching door
 	elif current_step == Step.EXIT_DOOR and door_area:
 		if door_area.get_overlapping_bodies().has(player):
-			_exit_tutorial()
+			is_exiting = true
+			var tutorial_arrow = player.find_child("TutorialArrow", true, false)
+			if tutorial_arrow and tutorial_arrow.has_method("set_target"):
+				tutorial_arrow.set_target(null)
+			if mission_banner and mission_banner.has_method("hide_mission"):
+				mission_banner.hide_mission()
+			RunState.current_phase = "morning"
+			RunState.previous_location = "tutorial"
+			SceneManager.load_scene("room")
 
 func _update_instructions() -> void:
 	var tutorial_arrow = null
