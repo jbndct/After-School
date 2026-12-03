@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://brd2g5kbycvjw" path="res://assets/sprites/parlay.png" id="3_ni0dx"]
 [ext_resource type="Texture2D" uid="uid://qrap81oniqgs" path="res://assets/sprites/slots.png" id="4_ht16k"]
 [ext_resource type="Texture2D" uid="uid://d10n83epfw075" path="res://assets/sprites/cashout.png" id="5_003tf"]
+[ext_resource type="Texture2D" uid="uid://bvq8y01resnmj" path="res://assets/sprites/Player/diego_phone_sheet.png" id="6_ni0dx"]
 
 [sub_resource type="StyleBoxFlat" id="sb_inner"]
 bg_color = Color(0.1333, 0.1098, 0.0941, 1)
@@ -56,6 +57,42 @@ corner_radius_top_left = 18
 corner_radius_top_right = 18
 corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2lgq"]
+atlas = ExtResource("6_ni0dx")
+region = Rect2(0, 35, 545, 669)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_661gq"]
+atlas = ExtResource("6_ni0dx")
+region = Rect2(545, 35, 545, 669)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_02lme"]
+atlas = ExtResource("6_ni0dx")
+region = Rect2(0, 704, 545, 669)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bmjyo"]
+atlas = ExtResource("6_ni0dx")
+region = Rect2(545, 704, 545, 669)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ni0dx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2lgq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_661gq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_02lme")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bmjyo")
+}],
+"loop": true,
+"name": &"ANIMATE",
+"speed": 2.0
+}]
 
 [node name="SugalHub" type="Control" unique_id=835757633]
 layout_mode = 3
@@ -394,3 +431,10 @@ offset_right = 240.0
 offset_bottom = 64.0
 theme_override_colors/font_color = Color(0.2549, 0.7255, 0.6549, 1)
 text = "CONFIRM EXIT"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=605056231]
+position = Vector2(1428, 590.00006)
+scale = Vector2(1.4394495, 1.519432)
+sprite_frames = SubResource("SpriteFrames_ni0dx")
+animation = &"ANIMATE"
+autoplay = "ANIMATE"

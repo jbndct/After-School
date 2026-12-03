@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://lwbefa08jyrg"]
 
 [ext_resource type="Script" uid="uid://bbj73ii6eubvj" path="res://scripts/sugal_roulette.gd" id="1_roul"]
-[ext_resource type="Script" uid="uid://l8hwfysuxfqh" path="res://scripts/ui/roulette_wheel.gd" id="2_wheel"]
+[ext_resource type="Script" path="res://scripts/ui/roulette_wheel.gd" id="2_wheel"]
+[ext_resource type="Texture2D" uid="uid://bvq8y01resnmj" path="res://assets/sprites/Player/diego_phone_sheet.png" id="3_vv4hj"]
 
 [sub_resource type="Gradient" id="Gradient_bg"]
 colors = PackedColorArray(0.2941, 0.1569, 0.3922, 1, 0.0314, 0.0314, 0.3529, 1)
@@ -85,6 +86,42 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2lgq"]
+atlas = ExtResource("3_vv4hj")
+region = Rect2(0, 35, 545, 669)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_661gq"]
+atlas = ExtResource("3_vv4hj")
+region = Rect2(545, 35, 545, 669)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_02lme"]
+atlas = ExtResource("3_vv4hj")
+region = Rect2(0, 704, 545, 669)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bmjyo"]
+atlas = ExtResource("3_vv4hj")
+region = Rect2(545, 704, 545, 669)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r11dv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2lgq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_661gq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_02lme")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bmjyo")
+}],
+"loop": true,
+"name": &"ANIMATE",
+"speed": 2.0
+}]
 
 [node name="SugalRoulette" type="Control" unique_id=1471804887]
 layout_mode = 3
@@ -321,3 +358,10 @@ theme_override_styles/pressed = SubResource("sb_drop")
 theme_override_styles/hover = SubResource("sb_drop_hover")
 theme_override_styles/disabled = SubResource("sb_drop")
 theme_override_styles/focus = SubResource("sb_empty")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1698983954]
+position = Vector2(1428, 590.00006)
+scale = Vector2(1.4394495, 1.519432)
+sprite_frames = SubResource("SpriteFrames_r11dv")
+animation = &"ANIMATE"
+autoplay = "ANIMATE"

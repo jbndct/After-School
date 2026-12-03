@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://da2tajqxweo2e"]
 
 [ext_resource type="Script" uid="uid://bgd426gjm6hcv" path="res://scripts/sugal_parlay.gd" id="1_parl"]
+[ext_resource type="Texture2D" uid="uid://bvq8y01resnmj" path="res://assets/sprites/Player/diego_phone_sheet.png" id="2_ao8di"]
 
 [sub_resource type="Gradient" id="Gradient_bg"]
-offsets = PackedFloat32Array(0, 1)
 colors = PackedColorArray(0.2941, 0.1569, 0.3922, 1, 0.0314, 0.0314, 0.3529, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_bg"]
@@ -13,39 +13,8 @@ height = 512
 fill_from = Vector2(0.5, 0)
 fill_to = Vector2(0.5, 1)
 
-[sub_resource type="StyleBoxFlat" id="sb_drop"]
-bg_color = Color(0.1647, 0.1255, 0.2078, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-content_margin_left = 18.0
-content_margin_top = 6.0
-content_margin_right = 18.0
-content_margin_bottom = 6.0
-
-[sub_resource type="StyleBoxFlat" id="sb_drop_hover"]
-bg_color = Color(0.2431, 0.1961, 0.3059, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-content_margin_left = 18.0
-content_margin_top = 6.0
-content_margin_right = 18.0
-content_margin_bottom = 6.0
-
-[sub_resource type="StyleBoxEmpty" id="sb_empty"]
-
 [sub_resource type="StyleBoxFlat" id="sb_orange"]
 bg_color = Color(0.949, 0.4157, 0.1059, 1)
-corner_radius_top_left = 200
-corner_radius_top_right = 200
-corner_radius_bottom_right = 200
-corner_radius_bottom_left = 200
-
-[sub_resource type="StyleBoxFlat" id="sb_orange_hover"]
-bg_color = Color(1, 0.5, 0.2, 1)
 corner_radius_top_left = 200
 corner_radius_top_right = 200
 corner_radius_bottom_right = 200
@@ -58,6 +27,13 @@ corner_radius_top_right = 200
 corner_radius_bottom_right = 200
 corner_radius_bottom_left = 200
 
+[sub_resource type="StyleBoxFlat" id="sb_orange_hover"]
+bg_color = Color(1, 0.5, 0.2, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
 [sub_resource type="StyleBoxFlat" id="sb_orange_disabled"]
 bg_color = Color(0.949, 0.4157, 0.1059, 0.4)
 corner_radius_top_left = 200
@@ -65,18 +41,78 @@ corner_radius_top_right = 200
 corner_radius_bottom_right = 200
 corner_radius_bottom_left = 200
 
+[sub_resource type="StyleBoxEmpty" id="sb_empty"]
+
 [sub_resource type="StyleBoxFlat" id="sb_boost"]
+content_margin_left = 28.0
+content_margin_top = 12.0
+content_margin_right = 28.0
+content_margin_bottom = 12.0
 bg_color = Color(1, 0.6157, 0, 1)
 corner_radius_top_left = 14
 corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
-content_margin_left = 28.0
-content_margin_top = 12.0
-content_margin_right = 28.0
-content_margin_bottom = 12.0
 
-[node name="SugalParlay" type="Control"]
+[sub_resource type="StyleBoxFlat" id="sb_drop"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(0.1647, 0.1255, 0.2078, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="sb_drop_hover"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(0.2431, 0.1961, 0.3059, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2lgq"]
+atlas = ExtResource("2_ao8di")
+region = Rect2(0, 35, 545, 669)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_661gq"]
+atlas = ExtResource("2_ao8di")
+region = Rect2(545, 35, 545, 669)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_02lme"]
+atlas = ExtResource("2_ao8di")
+region = Rect2(0, 704, 545, 669)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bmjyo"]
+atlas = ExtResource("2_ao8di")
+region = Rect2(545, 704, 545, 669)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ao8di"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2lgq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_661gq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_02lme")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bmjyo")
+}],
+"loop": true,
+"name": &"ANIMATE",
+"speed": 2.0
+}]
+
+[node name="SugalParlay" type="Control" unique_id=1842637514]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -85,17 +121,17 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_parl")
 
-[node name="LeftPanel" type="TextureRect" parent="."]
+[node name="LeftPanel" type="TextureRect" parent="." unique_id=718383394]
+clip_contents = true
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.485
 anchor_bottom = 1.0
 grow_vertical = 2
-clip_contents = true
 texture = SubResource("GradientTexture2D_bg")
 expand_mode = 1
 
-[node name="DraftPhase" type="Control" parent="LeftPanel"]
+[node name="DraftPhase" type="Control" parent="LeftPanel" unique_id=190032244]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -105,7 +141,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="MatchupsGrid" type="GridContainer" parent="LeftPanel/DraftPhase"]
+[node name="MatchupsGrid" type="GridContainer" parent="LeftPanel/DraftPhase" unique_id=157134123]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 10
@@ -119,7 +155,7 @@ theme_override_constants/h_separation = 28
 theme_override_constants/v_separation = 60
 columns = 2
 
-[node name="SlipLabel" type="Label" parent="LeftPanel/DraftPhase"]
+[node name="SlipLabel" type="Label" parent="LeftPanel/DraftPhase" unique_id=282538778]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 10
@@ -132,7 +168,7 @@ theme_override_font_sizes/font_size = 24
 text = "0/6 picked  |  Odds 1.00x  |  Win P0"
 horizontal_alignment = 1
 
-[node name="BtnLockIn" type="Button" parent="LeftPanel/DraftPhase"]
+[node name="BtnLockIn" type="Button" parent="LeftPanel/DraftPhase" unique_id=228707556]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
@@ -144,21 +180,21 @@ offset_right = 80.0
 offset_bottom = 1040.0
 grow_horizontal = 2
 focus_mode = 0
-theme_override_font_sizes/font_size = 56
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(1, 1, 1, 0.6)
+theme_override_font_sizes/font_size = 56
 theme_override_styles/normal = SubResource("sb_orange")
-theme_override_styles/hover = SubResource("sb_orange_hover")
 theme_override_styles/pressed = SubResource("sb_orange_pressed")
+theme_override_styles/hover = SubResource("sb_orange_hover")
 theme_override_styles/disabled = SubResource("sb_orange_disabled")
 theme_override_styles/focus = SubResource("sb_empty")
 text = "BET"
 
-[node name="SimPhase" type="VBoxContainer" parent="LeftPanel"]
+[node name="SimPhase" type="VBoxContainer" parent="LeftPanel" unique_id=1942597279]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -173,7 +209,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 24
 
-[node name="TimerLabel" type="Label" parent="LeftPanel/SimPhase"]
+[node name="TimerLabel" type="Label" parent="LeftPanel/SimPhase" unique_id=125898555]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -181,31 +217,31 @@ theme_override_font_sizes/font_size = 44
 text = "LIVE: 15.0s"
 horizontal_alignment = 1
 
-[node name="LiveGamesList" type="VBoxContainer" parent="LeftPanel/SimPhase"]
+[node name="LiveGamesList" type="VBoxContainer" parent="LeftPanel/SimPhase" unique_id=706750991]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="BoostContainer" type="CenterContainer" parent="LeftPanel/SimPhase"]
+[node name="BoostContainer" type="CenterContainer" parent="LeftPanel/SimPhase" unique_id=690970015]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="BtnBoost" type="Button" parent="LeftPanel/SimPhase/BoostContainer"]
+[node name="BtnBoost" type="Button" parent="LeftPanel/SimPhase/BoostContainer" unique_id=2100209465]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
 theme_override_colors/font_color = Color(0.1, 0.06, 0.12, 1)
-theme_override_colors/font_hover_color = Color(0.1, 0.06, 0.12, 1)
-theme_override_colors/font_pressed_color = Color(0.1, 0.06, 0.12, 1)
 theme_override_colors/font_focus_color = Color(0.1, 0.06, 0.12, 1)
+theme_override_colors/font_pressed_color = Color(0.1, 0.06, 0.12, 1)
+theme_override_colors/font_hover_color = Color(0.1, 0.06, 0.12, 1)
 theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("sb_boost")
-theme_override_styles/hover = SubResource("sb_boost")
 theme_override_styles/pressed = SubResource("sb_boost")
+theme_override_styles/hover = SubResource("sb_boost")
 theme_override_styles/focus = SubResource("sb_empty")
 text = "MOMENTUM BOOST"
 
-[node name="ResultLabel" type="Label" parent="LeftPanel/SimPhase"]
+[node name="ResultLabel" type="Label" parent="LeftPanel/SimPhase" unique_id=1426508507]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -213,7 +249,7 @@ theme_override_font_sizes/font_size = 48
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="BtnContinue" type="Button" parent="LeftPanel/SimPhase"]
+[node name="BtnContinue" type="Button" parent="LeftPanel/SimPhase" unique_id=706739786]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(0, 70)
@@ -221,7 +257,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "BACK TO LOBBY"
 
-[node name="BtnBack" type="Button" parent="LeftPanel"]
+[node name="BtnBack" type="Button" parent="LeftPanel" unique_id=873911464]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 36.0
@@ -231,16 +267,15 @@ offset_bottom = 116.0
 focus_mode = 0
 flat = true
 
-[node name="Chevron" type="Line2D" parent="LeftPanel/BtnBack"]
+[node name="Chevron" type="Line2D" parent="LeftPanel/BtnBack" unique_id=1252008487]
 points = PackedVector2Array(48, 20, 28, 40, 48, 60)
 width = 6.0
-default_color = Color(1, 1, 1, 1)
 joint_mode = 2
 begin_cap_mode = 2
 end_cap_mode = 2
 antialiased = true
 
-[node name="BalanceLabel" type="Label" parent="LeftPanel"]
+[node name="BalanceLabel" type="Label" parent="LeftPanel" unique_id=1775111922]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 10
@@ -253,7 +288,7 @@ theme_override_font_sizes/font_size = 30
 text = "BALANCE: 0"
 horizontal_alignment = 1
 
-[node name="BetRow" type="HBoxContainer" parent="LeftPanel"]
+[node name="BetRow" type="HBoxContainer" parent="LeftPanel" unique_id=1969432081]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 5
@@ -267,26 +302,32 @@ grow_horizontal = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="BetLabel" type="Label" parent="LeftPanel/BetRow"]
+[node name="BetLabel" type="Label" parent="LeftPanel/BetRow" unique_id=1818882237]
 layout_mode = 2
 theme_type_variation = &"KeyLabel"
 theme_override_font_sizes/font_size = 30
 text = "BET"
 vertical_alignment = 1
 
-[node name="BetDropdown" type="OptionButton" parent="LeftPanel/BetRow"]
+[node name="BetDropdown" type="OptionButton" parent="LeftPanel/BetRow" unique_id=341584375]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(170, 54)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(1, 1, 1, 0.45)
 theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("sb_drop")
-theme_override_styles/hover = SubResource("sb_drop_hover")
 theme_override_styles/pressed = SubResource("sb_drop")
+theme_override_styles/hover = SubResource("sb_drop_hover")
 theme_override_styles/disabled = SubResource("sb_drop")
 theme_override_styles/focus = SubResource("sb_empty")
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1345363824]
+position = Vector2(1428, 590.00006)
+scale = Vector2(1.4394495, 1.519432)
+sprite_frames = SubResource("SpriteFrames_ao8di")
+animation = &"ANIMATE"
+autoplay = "ANIMATE"
