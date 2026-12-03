@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bt4yq8i3nhx0w"]
 
 [ext_resource type="Script" uid="uid://bfehg10pqdg8" path="res://scripts/scholarship_minigame.gd" id="1_l0ne0"]
+[ext_resource type="Texture2D" uid="uid://ce4fy4rgcg0k8" path="res://assets/sprites/Player/Diego_studying.png" id="2_nivpl"]
 
 [sub_resource type="SystemFont" id="SystemFont_tr6ok"]
 font_weight = 800
@@ -49,6 +50,63 @@ corner_radius_bottom_left = 6
 shadow_color = Color(0, 0, 0, 0.35)
 shadow_size = 24
 shadow_offset = Vector2(0, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nivpl"]
+atlas = ExtResource("2_nivpl")
+region = Rect2(0, 19, 496, 327)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_545ed"]
+atlas = ExtResource("2_nivpl")
+region = Rect2(496, 19, 496, 327)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8sul"]
+atlas = ExtResource("2_nivpl")
+region = Rect2(0, 346, 496, 327)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ybs0"]
+atlas = ExtResource("2_nivpl")
+region = Rect2(496, 346, 496, 327)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2avh"]
+atlas = ExtResource("2_nivpl")
+region = Rect2(496, 673, 496, 327)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m5gag"]
+atlas = ExtResource("2_nivpl")
+region = Rect2(0, 1000, 496, 327)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4nd3"]
+atlas = ExtResource("2_nivpl")
+region = Rect2(496, 1000, 496, 327)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hykkq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nivpl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_545ed")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8sul")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ybs0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s2avh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m5gag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g4nd3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
 
 [node name="ScholarshipMinigame" type="Control" unique_id=1239048426]
 layout_mode = 3
@@ -309,3 +367,9 @@ text = "Scholarship Denied!
 without this, tuition is impossible."
 horizontal_alignment = 1
 autowrap_mode = 3
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1989598400]
+position = Vector2(1666, 466)
+sprite_frames = SubResource("SpriteFrames_hykkq")
+autoplay = "default"
+frame = 2
