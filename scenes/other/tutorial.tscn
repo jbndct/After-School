@@ -26,14 +26,6 @@ size = Vector2(207.5, 489)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jn645"]
 size = Vector2(966, 932)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kmhl"]
-bg_color = Color(0.05442247, 0.06436433, 0.22343391, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.78740185, 0.7544633, 0.21803655, 1)
-
 [node name="TutorialScene" type="Node2D" unique_id=1620595104]
 position = Vector2(3, 2)
 script = ExtResource("1_cq4me")
@@ -99,20 +91,6 @@ position = Vector2(-1, 0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=826862855]
 position = Vector2(1370, -60)
 shape = SubResource("RectangleShape2D_jn645")
-
-[node name="TutorialUI" type="CanvasLayer" parent="." unique_id=1214294170]
-
-[node name="PanelContainer" type="PanelContainer" parent="TutorialUI" unique_id=934789248]
-custom_minimum_size = Vector2(0, 80)
-anchors_preset = 10
-anchor_right = 1.0
-grow_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_4kmhl")
-
-[node name="InstructionText" type="Label" parent="TutorialUI/PanelContainer" unique_id=1938090721]
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-horizontal_alignment = 1
 
 [connection signal="body_entered" from="InteractableItem" to="." method="_on_interactable_item_body_entered"]
 [connection signal="body_exited" from="InteractableItem" to="." method="_on_interactable_item_body_exited"]

@@ -18,14 +18,32 @@ var is_exiting: bool = false
 
 func _get_or_create_banner() -> Control:
 	var existing := find_child("MissionBanner", true, false) as Control
-	if existing:
-		return existing
-	var parent_node := find_child("TutorialUI", true, false)
-	if parent_node == null:
-		parent_node = self
-	var inst := MISSION_BANNER_SCENE.instantiate() as Control
-	inst.name = "MissionBanner"
-	parent_node.add_child(inst)
+	var inst := existing
+	if inst == null:
+		var layer := find_child("MissionLayer", true, false) as CanvasLayer
+		if layer == null:
+			layer = CanvasLayer.new()
+			layer.name = "MissionLayer"
+			layer.layer = 10
+			add_child(layer)
+		inst = MISSION_BANNER_SCENE.instantiate() as Control
+		inst.name = "MissionBanner"
+		layer.add_child(inst)
+
+	inst.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inst.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var top_box := inst.get_node_or_null("Top") as Control
+	if top_box:
+		top_box.anchor_left = 0.0
+		top_box.anchor_right = 1.0
+		top_box.anchor_top = 0.0
+		top_box.anchor_bottom = 0.0
+		top_box.offset_left = 0.0
+		top_box.offset_right = 0.0
+		top_box.offset_top = 85.0
+		top_box.offset_bottom = 125.0
+
 	return inst
 
 func _set_step_mission(title: String, message: String) -> void:
