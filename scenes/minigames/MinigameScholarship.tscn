@@ -369,7 +369,8 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1989598400]
-position = Vector2(1666, 466)
+position = Vector2(1557, 705)
+scale = Vector2(1.1789312, 2.5588684)
 sprite_frames = SubResource("SpriteFrames_hykkq")
 autoplay = "default"
 frame = 2
