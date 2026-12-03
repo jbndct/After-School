@@ -6214,14 +6214,14 @@ icon_alignment = 1
 
 [node name="AppEpera" type="Control" parent="PhoneBackground" unique_id=1191292805]
 layout_mode = 1
-anchor_left = 1.9360001
-anchor_top = 0.075
-anchor_right = 1.9360001
-anchor_bottom = 0.075
-offset_left = -129.29602
-offset_top = -6.7250004
-offset_right = -129.29602
-offset_bottom = 200.275
+anchor_left = -0.064
+anchor_top = 0.045
+anchor_right = -0.064
+anchor_bottom = 0.045
+offset_left = 14.704
+offset_top = -0.0350008
+offset_right = 142.704
+offset_bottom = 206.965
 
 [node name="beecashbg" type="Sprite2D" parent="PhoneBackground/AppEpera" unique_id=527372715]
 position = Vector2(64.15381, 102.52185)
