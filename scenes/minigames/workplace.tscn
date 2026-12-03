@@ -1,6 +1,43 @@
 [gd_scene format=3 uid="uid://cvt5ec5sywufh"]
 
 [ext_resource type="Script" uid="uid://b6p8rokhsyuhe" path="res://scripts/workplace.gd" id="2_368pu"]
+[ext_resource type="Texture2D" uid="uid://d26nj0rpvfw36" path="res://assets/sprites/Player/diegong naglalaptop.png" id="2_nvr72"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvr72"]
+atlas = ExtResource("2_nvr72")
+region = Rect2(0, 0, 614, 875)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xr5sa"]
+atlas = ExtResource("2_nvr72")
+region = Rect2(614, 0, 614, 875)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uteke"]
+atlas = ExtResource("2_nvr72")
+region = Rect2(1228, 0, 614, 875)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ctpfp"]
+atlas = ExtResource("2_nvr72")
+region = Rect2(1842, 0, 614, 875)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3le43"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvr72")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xr5sa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uteke")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ctpfp")
+}],
+"loop": true,
+"name": &"default",
+"speed": 1.0
+}]
 
 [sub_resource type="StyleBoxFlat" id="sb_inner"]
 bg_color = Color(0.1098, 0.0902, 0.0745, 1)
@@ -103,6 +140,12 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.1843, 0.2314, 0.2941, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1375201474]
+position = Vector2(1413, 656.00006)
+scale = Vector2(1.2183473, 1.1452142)
+sprite_frames = SubResource("SpriteFrames_3le43")
+autoplay = "default"
 
 [node name="Illustration" type="TextureRect" parent="." unique_id=1410526861]
 layout_mode = 1
