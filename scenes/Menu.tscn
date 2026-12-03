@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://dhonq4d8ooico"]
 
 [ext_resource type="Script" uid="uid://dwt2fwn53txa7" path="res://scripts/menu.gd" id="1_xdvgc"]
-[ext_resource type="Texture2D" uid="uid://2eafws65ynyr" path="res://assets/sprites/start game.png" id="2_jmdev"]
 [ext_resource type="Texture2D" uid="uid://dx0qeup43qcsy" path="res://assets/sprites/settings button.png" id="3_b6cxs"]
 [ext_resource type="Texture2D" uid="uid://dmeu6vccsdyx2" path="res://assets/sprites/menu.jpg" id="4_jmdev"]
 [ext_resource type="Texture2D" uid="uid://c41hw7a6h15wd" path="res://assets/sprites/title menu (2).png" id="5_1abgu"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_o0tnf"]
+load_path = "res://.godot/imported/start game.png-84c77b103b38d8f05dd7f0aaff92972b.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jmdev"]
+load_path = "res://.godot/imported/creditsbtn.png-1b4d36ffc9cae3d0e7afaa57ffdd2d13.ctex"
 
 [node name="Menu" type="Node2D" unique_id=1338268759]
 script = ExtResource("1_xdvgc")
@@ -17,19 +22,17 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 293.0
+offset_left = 220.0
 offset_top = -16.0
-offset_right = 847.0
+offset_right = 636.0
 offset_bottom = 74.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.5, 0.5)
-alignment = 1
 
 [node name="Play" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1133554605]
 layout_mode = 2
 size_flags_stretch_ratio = 0.58
-icon = ExtResource("2_jmdev")
+icon = SubResource("CompressedTexture2D_o0tnf")
 flat = true
 icon_alignment = 1
 
@@ -47,18 +50,19 @@ icon = ExtResource("3_b6cxs")
 flat = true
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="CanvasLayer" unique_id=479269885]
-offset_left = 1290.0
+offset_left = 1255.0
 offset_top = 570.0
-offset_right = 1500.0
-offset_bottom = 630.0
+offset_right = 1509.0
+offset_bottom = 660.0
 
 [node name="Credits" type="Button" parent="CanvasLayer/VBoxContainer3" unique_id=916715967]
+z_as_relative = false
 layout_mode = 2
 size_flags_stretch_ratio = 0.58
-theme_override_colors/font_color = Color(0.45490196, 0.36078432, 0.25882354, 1)
-theme_override_font_sizes/font_size = 12
-text = "CREDITS
+text = "
 "
+icon = SubResource("CompressedTexture2D_jmdev")
+flat = true
 icon_alignment = 1
 
 [node name="Background" type="Sprite2D" parent="." unique_id=2051250186]

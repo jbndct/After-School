@@ -1,8 +1,10 @@
+# res://scripts/tutorial.gd
 extends Node2D
 
 # Smart lookups: Finds the nodes automatically to prevent crashes
 @onready var player = find_child("Player", true, false)
 @onready var instruction_text = find_child("InstructionText", true, false)
+@onready var mission_label: Label = find_child("MissionLabel", true, false)
 @onready var desk_area = find_child("*Interact*", true, false)
 @onready var door_area = find_child("*Door*", true, false)
 
@@ -30,6 +32,12 @@ func _ready() -> void:
 		player.current_state = player.State.FREE
 
 	_update_instructions()
+
+func _set_mission_display(text: String) -> void:
+	if instruction_text:
+		instruction_text.text = text
+	if mission_label:
+		mission_label.text = text
 
 func _process(delta: float) -> void:
 	if is_exiting or not is_instance_valid(player):
@@ -89,30 +97,28 @@ func _unhandled_input(event: InputEvent) -> void:
 			SceneManager.load_scene("room")
 
 func _update_instructions() -> void:
-	if not instruction_text:
-		return
 	var tutorial_arrow = null
 	if player:
 		tutorial_arrow = player.find_child("TutorialArrow", true, false)
 
 	match current_step:
 		Step.WALK_LEFT:
-			instruction_text.text = "TUTORYAL 1/5: Maglakad pakaliwa (A key o Left Arrow) papunta sa dulo."
+			_set_mission_display("TUTORYAL 1/5: Maglakad pakaliwa (A key o Left Arrow) papunta sa dulo.")
 			if tutorial_arrow and tutorial_arrow.has_method("set_target"):
 				tutorial_arrow.set_target(null)
 
 		Step.WALK_RIGHT:
-			instruction_text.text = "TUTORYAL 2/5: Maglakad pakanan (D key o Right Arrow) papunta sa dulo."
+			_set_mission_display("TUTORYAL 2/5: Maglakad pakanan (D key o Right Arrow) papunta sa dulo.")
 			if tutorial_arrow and tutorial_arrow.has_method("set_target"):
 				tutorial_arrow.set_target(null)
 
 		Step.LEARN_SPRINT:
-			instruction_text.text = "TUTORYAL 3/5: Pindutin nang matagal ang [SHIFT] habang naglalakad para tumakbo (Sprint)."
+			_set_mission_display("TUTORYAL 3/5: Pindutin nang matagal ang [SHIFT] habang naglalakad para tumakbo (Sprint).")
 			if tutorial_arrow and tutorial_arrow.has_method("set_target"):
 				tutorial_arrow.set_target(null)
 
 		Step.INTERACT_BED:
-			instruction_text.text = "TUTORYAL 4/5: Sundan ang dilaw na arrow. Lumapit sa mga upuan at pindutin ang [E]."
+			_set_mission_display("TUTORYAL 4/5: Sundan ang dilaw na arrow. Lumapit sa mga upuan at pindutin ang [E].")
 			if tutorial_arrow and desk_area and tutorial_arrow.has_method("set_target"):
 				tutorial_arrow.set_target(desk_area)
 			if desk_area:
@@ -121,7 +127,7 @@ func _update_instructions() -> void:
 					p.show()
 
 		Step.EXIT_DOOR:
-			instruction_text.text = "TUTORYAL 5/5: Mahusay! Sundan ang arrow papunta sa pinto. Pindutin ang [E] para simulan."
+			_set_mission_display("TUTORYAL 5/5: Mahusay! Sundan ang arrow papunta sa pinto. Pindutin ang [E] para simulan.")
 			if tutorial_arrow and door_area and tutorial_arrow.has_method("set_target"):
 				tutorial_arrow.set_target(door_area)
 			if door_area:

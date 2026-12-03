@@ -1,9 +1,12 @@
+# res://scripts/intro_story.gd
 extends Control
 
 # Smart lookups to prevent crashes
 @onready var background_image: TextureRect = find_child("BackgroundImage", true, false)
 @onready var story_text: RichTextLabel = find_child("StoryText", true, false)
 @onready var dialog_margin: MarginContainer = find_child("DialogMargin", true, false)
+@onready var mission_bubble: Control = find_child("MissionBubble", true, false)
+@onready var mission_label: Label = find_child("MissionLabel", true, false)
 
 const TARGET_ASPECT: float = 4.0 / 3.0
 const INNER_TEXT_PADDING: float = 24.0
@@ -16,26 +19,31 @@ var right_black_bar: Control
 var story_pages: Array[Dictionary] = [
 	{
 		# Slide 1: Character Intro
+		"mission": "MISSION (1/5): KILALANIN SI DIEGO",
 		"text": "[center]Kilala mo ba siya? Siya si Diego. Si Diego at isang working student na pinipilit pagsabayin ang kolehiyo at ang paghahanap-buhay para sa kanyang pamilya.[/center]",
 		"image": preload("res://assets/sprites/story1.png")
 	},
 	{
 		# Slide 2: His Story
+		"mission": "MISSION (2/5): BUHAY WORKING STUDENT",
 		"text": "[center]Gabi-gabi siyang nakaharap sa computer, hindi dahil siya'y naglalaro, pero dahil sumasagot ng tawag bilang isang call center agent sa graveyard shift. Sa umaga, diretso siya sa klase. Walang pahinga.[/center]",
 		"image": preload("res://assets/sprites/story2.png")
 	},
 	{
 		# Slide 3: The Problem
+		"mission": "MISSION (3/5): TUITION DEADLINE — ₱15,000",
 		"text": "[center]Ngunit may malaking problema. May ₱15,000 na tuition deadline si Diego bago matapos ang araw na ito. Kung hindi siya makakabayad, hindi siya makakapag-exam.\n\nKasalukuyang laman ng pitaka: [color=#ff5555]₱3,000[/color].[/center]",
 		"image": preload("res://assets/sprites/story1.png")
 	},
 	{
 		# Slide 4: The Plan
+		"mission": "MISSION (4/5): ANG MARANGAL NA PLANO",
 		"text": "[center]Ang plano:\n1. Pumasa sa scholarship exam mamaya ([color=#55ff55]+₱5,000[/color]).\n2. Tapusin ang shift sa call center nang walang palya ([color=#55ff55]+₱7,000[/color]).\n\nSaktong ₱15,000. Eksaktong zero ang maiiwan para sa pagkain bukas.[/center]",
 		"image": preload("res://assets/sprites/story2.png")
 	},
 	{
 		# Slide 5: The Temptation
+		"mission": "MISSION (5/5): TUKSO NG SUGALHUB",
 		"text": "[center]Dahil sa desperasyon, isang tukso ang patuloy na sumasalubong kay Diego:\n[color=#ffd700]SugalHub[/color] — instant pera, mabilisang solusyon sa gipit.\n\nKung ikaw si Diego, ano ang pipiliin mo: ang mabagal at siguradong hirap ng pagiging marangal, o ang mabilisang sugal na pwedeng maging katapusan ng lahat?[/center]",
 		"image": preload("res://assets/sprites/street better.png")
 	}
@@ -100,6 +108,9 @@ func _setup_4_to_3_bars() -> void:
 		move_child(left_black_bar, maxi(text_idx - 1, 0))
 		move_child(right_black_bar, maxi(text_idx - 1, 0))
 
+	if mission_bubble and mission_bubble.get_parent() == self:
+		move_child(mission_bubble, get_child_count() - 1)
+
 func _update_4_to_3_bars() -> void:
 	var vp_size := get_viewport_rect().size
 	var current_aspect := vp_size.x / maxf(vp_size.y, 1.0)
@@ -118,6 +129,11 @@ func _update_4_to_3_bars() -> void:
 		right_black_bar.visible = side_bar_width > 0.0
 		right_black_bar.position = Vector2(vp_size.x - side_bar_width, 0.0)
 		right_black_bar.size = Vector2(side_bar_width, vp_size.y)
+
+	if mission_bubble:
+		var bubble_pad := side_bar_width + 24.0
+		mission_bubble.offset_left = bubble_pad
+		mission_bubble.offset_right = -bubble_pad
 
 	if dialog_margin:
 		var total_side_margin := int(side_bar_width + INNER_TEXT_PADDING)
@@ -159,6 +175,9 @@ func _input(event: InputEvent) -> void:
 
 func _display_page(index: int) -> void:
 	var page_data = story_pages[index]
+
+	if mission_label and page_data.has("mission"):
+		mission_label.text = page_data["mission"]
 
 	if background_image:
 		background_image.texture = page_data["image"]
