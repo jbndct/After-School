@@ -1,10 +1,12 @@
 # res://scripts/tutorial.gd
 extends Node2D
 
+const MISSION_BANNER_SCENE := preload("res://scenes/ui/MissionBanner.tscn")
+
 # Smart lookups: Finds the nodes automatically to prevent crashes
 @onready var player = find_child("Player", true, false)
 @onready var instruction_text = find_child("InstructionText", true, false)
-@onready var mission_label: Label = find_child("MissionLabel", true, false)
+@onready var mission_banner: Control = _get_or_create_banner()
 @onready var desk_area = find_child("*Interact*", true, false)
 @onready var door_area = find_child("*Door*", true, false)
 
@@ -13,6 +15,24 @@ enum Step { WALK_LEFT, WALK_RIGHT, LEARN_SPRINT, INTERACT_BED, EXIT_DOOR }
 var current_step: Step = Step.WALK_LEFT
 var sprint_timer: float = 0.0
 var is_exiting: bool = false
+
+func _get_or_create_banner() -> Control:
+	var existing := find_child("MissionBanner", true, false) as Control
+	if existing:
+		return existing
+	var parent_node := find_child("TutorialUI", true, false)
+	if parent_node == null:
+		parent_node = self
+	var inst := MISSION_BANNER_SCENE.instantiate() as Control
+	inst.name = "MissionBanner"
+	parent_node.add_child(inst)
+	return inst
+
+func _set_step_mission(title: String, message: String) -> void:
+	if instruction_text:
+		instruction_text.text = "%s %s" % [title, message]
+	if mission_banner and mission_banner.has_method("show_mission"):
+		mission_banner.show_mission(message, title)
 
 func _ready() -> void:
 	AudioManager.play_bgm("bg1.mp3")
@@ -32,12 +52,6 @@ func _ready() -> void:
 		player.current_state = player.State.FREE
 
 	_update_instructions()
-
-func _set_mission_display(text: String) -> void:
-	if instruction_text:
-		instruction_text.text = text
-	if mission_label:
-		mission_label.text = text
 
 func _process(delta: float) -> void:
 	if is_exiting or not is_instance_valid(player):
@@ -92,6 +106,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			var tutorial_arrow = player.find_child("TutorialArrow", true, false)
 			if tutorial_arrow and tutorial_arrow.has_method("set_target"):
 				tutorial_arrow.set_target(null)
+			if mission_banner and mission_banner.has_method("hide_mission"):
+				mission_banner.hide_mission()
 			RunState.current_phase = "morning"
 			RunState.previous_location = "tutorial"
 			SceneManager.load_scene("room")
@@ -103,22 +119,22 @@ func _update_instructions() -> void:
 
 	match current_step:
 		Step.WALK_LEFT:
-			_set_mission_display("TUTORYAL 1/5: Maglakad pakaliwa (A key o Left Arrow) papunta sa dulo.")
+			_set_step_mission("TUTORYAL 1/5:", "Maglakad pakaliwa (A key o Left Arrow) papunta sa dulo.")
 			if tutorial_arrow and tutorial_arrow.has_method("set_target"):
 				tutorial_arrow.set_target(null)
 
 		Step.WALK_RIGHT:
-			_set_mission_display("TUTORYAL 2/5: Maglakad pakanan (D key o Right Arrow) papunta sa dulo.")
+			_set_step_mission("TUTORYAL 2/5:", "Maglakad pakanan (D key o Right Arrow) papunta sa dulo.")
 			if tutorial_arrow and tutorial_arrow.has_method("set_target"):
 				tutorial_arrow.set_target(null)
 
 		Step.LEARN_SPRINT:
-			_set_mission_display("TUTORYAL 3/5: Pindutin nang matagal ang [SHIFT] habang naglalakad para tumakbo (Sprint).")
+			_set_step_mission("TUTORYAL 3/5:", "Pindutin nang matagal ang [SHIFT] habang naglalakad para tumakbo (Sprint).")
 			if tutorial_arrow and tutorial_arrow.has_method("set_target"):
 				tutorial_arrow.set_target(null)
 
 		Step.INTERACT_BED:
-			_set_mission_display("TUTORYAL 4/5: Sundan ang dilaw na arrow. Lumapit sa mga upuan at pindutin ang [E].")
+			_set_step_mission("TUTORYAL 4/5:", "Sundan ang dilaw na arrow. Lumapit sa mga upuan at pindutin ang [E].")
 			if tutorial_arrow and desk_area and tutorial_arrow.has_method("set_target"):
 				tutorial_arrow.set_target(desk_area)
 			if desk_area:
@@ -127,7 +143,7 @@ func _update_instructions() -> void:
 					p.show()
 
 		Step.EXIT_DOOR:
-			_set_mission_display("TUTORYAL 5/5: Mahusay! Sundan ang arrow papunta sa pinto. Pindutin ang [E] para simulan.")
+			_set_step_mission("TUTORYAL 5/5:", "Mahusay! Sundan ang arrow papunta sa pinto. Pindutin ang [E] para simulan.")
 			if tutorial_arrow and door_area and tutorial_arrow.has_method("set_target"):
 				tutorial_arrow.set_target(door_area)
 			if door_area:
