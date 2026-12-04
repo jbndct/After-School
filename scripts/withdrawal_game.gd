@@ -13,14 +13,14 @@ const BROWN := Color("#745C42")
 const CARD := Color("#E1E6F2")
 const PLACEHOLDER := Color("#D9D9D9")
 
-const ADS_ARE_TRAPS := true
+const ADS_ARE_TRAPS := true 
 
 # The thoughts that slide across the screen. Add or change lines freely.
 const THOUGHTS := ["Isa na lang...", "isa pa!", "Ayoko na", "baka swertehin na!"]
 
 @export var required_clicks: int = 3
 @export var max_x_on_screen: int = 1
-@export var x_lifetime: float = 1
+@export var x_lifetime: float = 0.5
 @export var max_ads: int = 6
 @export var ad_lifetime: float = 0.4
 @export var ad_interval: float = 0.4
