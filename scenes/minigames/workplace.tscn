@@ -254,7 +254,7 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.93, 0.9, 0.86, 0.9)
 theme_override_font_sizes/font_size = 24
-text = "Time Limit: 60 Seconds."
+text = "Time Limit: 120 Seconds."
 horizontal_alignment = 1
 
 [node name="TerminalState" type="Control" parent="LeftPanel/InnerPanel" unique_id=1606820658]

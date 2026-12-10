@@ -7,7 +7,7 @@ const TYPED_COLOR := "#4A3A2A"       # letters already typed (dark brown)
 const REMAINING_COLOR := "#C2AE97"   # letters still to type (faded)
 
 const MAX_TICKETS: int = 5
-const MAX_TIME: float = 60.0
+const MAX_TIME: float = 120.0
 
 # Result card text (edit freely)
 const FAIL_MESSAGE := "Quota not Met!\nNo money gained."
